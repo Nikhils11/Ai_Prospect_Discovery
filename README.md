@@ -207,6 +207,131 @@ The query understanding and discovery pipeline is designed dynamically for all f
 
 ---
 
+## Live Test Results & Logs
+
+### 1. `Startup founders in London UK` — Response & Server Logs
+
+**Response (`200 OK`):**
+```json
+{
+  "success": true,
+  "query": "Startup founders in London UK",
+  "total_prospects": 5,
+  "prospects": [
+    {
+      "name": "Sara Green Brodersen",
+      "location": "London Area, United Kingdom",
+      "social_link": [
+        {
+          "platform": "LinkedIn",
+          "link": "https://uk.linkedin.com/in/saragreenbrodersen"
+        }
+      ]
+    },
+    {
+      "name": "Neil Cocker",
+      "location": "London Area, United Kingdom",
+      "social_link": [
+        {
+          "platform": "LinkedIn",
+          "link": "https://uk.linkedin.com/in/neilcocker"
+        }
+      ]
+    },
+    {
+      "name": "Steve Procter",
+      "location": "London Area, United Kingdom",
+      "social_link": [
+        {
+          "platform": "LinkedIn",
+          "link": "https://uk.linkedin.com/in/stephencharlesprocter"
+        }
+      ]
+    },
+    {
+      "name": "Tom Bryan",
+      "location": "London Area, United Kingdom",
+      "social_link": [
+        {
+          "platform": "LinkedIn",
+          "link": "https://uk.linkedin.com/in/tomofcourse"
+        }
+      ]
+    },
+    {
+      "name": "Stuart M.",
+      "location": "London, England, United Kingdom",
+      "social_link": [
+        {
+          "platform": "LinkedIn",
+          "link": "https://uk.linkedin.com/in/stuartmegarry"
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Execution Logs (API keys redacted):**
+```text
+2026-11-29 18:13:08,083 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-11-29 18:13:26,546 | INFO | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent "HTTP/1.1 504 Gateway Timeout"
+2026-11-29 18:13:26,547 | WARNING | app.services.llm_service | Transient error from model gemini-3.8-flash (ServerError); retrying in 0.5s.
+2026-11-29 18:13:28,990 | WARNING | app.services.llm_service | Model gemini-3.8-flash failed during structured parse: 503 UNAVAILABLE.
+2026-11-29 18:13:29,981 | INFO | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-29 18:13:32,238 | INFO | httpx | HTTP Request: GET https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&q=Startups+London&maxResults=5&key=<REDACTED> "HTTP/1.1 200 OK"
+2026-11-29 18:13:34,722 | INFO | httpx | HTTP Request: POST https://google.serper.dev/search "HTTP/1.1 200 OK"
+2026-11-29 18:13:46,838 | WARNING | app.services.search_service | Platform adapter 'WhatsApp' timed out after 15.0s.
+2026-11-29 18:13:46,838 | INFO | app.services.prospect_service | Platform discovery statuses for 'Startup founders in London UK': {'Google': 'ok (5 unique / 5 raw)', 'LinkedIn': 'ok (5 unique / 5 raw)', 'X': 'ok (5 unique / 5 raw)', 'YouTube': 'ok (5 unique / 5 raw)', 'Instagram': 'ok (0 unique / 0 raw)', 'Facebook': 'ok (5 unique / 5 raw)', 'Threads': 'ok (1 unique / 1 raw)', 'WhatsApp': 'timeout (15.0s)'}
+2026-11-29 18:14:24,095 | WARNING | app.services.llm_service | Model gemini-3.8-flash failed during structured parse: 504 DEADLINE_EXCEEDED.
+2026-11-29 18:14:29,433 | INFO | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-11-29 18:14:29,709 | INFO | app.services.prospect_service | Discovery completed for 'Startup founders in London UK': raw=26 enriched=25 consolidated=25 filtered=25 final=5 tokens=(in:2895, out:2472, primary:4, fallback:2)
+```
+
+### 2. `Digital marketing agency owners in New York USA` — Multi-Platform & Contact Extraction
+
+```json
+{
+  "success": true,
+  "query": "Digital marketing agency owners in New York USA",
+  "total_prospects": 8,
+  "prospects": [
+    {
+      "name": "Cybernext",
+      "location": "New York, USA",
+      "social_link": [
+        { "platform": "Google", "link": "https://cybernext.io/us/locations/new-york" }
+      ]
+    },
+    {
+      "name": "Omar Kandil",
+      "location": "New York, USA",
+      "social_link": [
+        { "platform": "X", "link": "https://x.com/omarkandil_" }
+      ]
+    },
+    {
+      "name": "Digital Marketing Agency in New York",
+      "location": "NYC, USA",
+      "social_link": [
+        { "platform": "YouTube", "link": "https://www.youtube.com/@digitalmarketingagencyinne1103" },
+        { "platform": "Email", "link": "mailto:shalabh.mishra@gmail.com" },
+        { "platform": "Phone", "link": "tel:+919212306116" }
+      ]
+    },
+    {
+      "name": "Ebrandz",
+      "location": "New York, NY",
+      "social_link": [
+        { "platform": "Facebook", "link": "https://www.facebook.com/eBrandzInc" }
+      ]
+    }
+  ]
+}
+```
+
+---
+
 ## LLM Platform & Model Research (Cost, Speed & Accuracy)
 
 ### A. LLM Platform Comparison
