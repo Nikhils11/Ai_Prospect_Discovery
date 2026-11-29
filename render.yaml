@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ai-prospect-discovery
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.3"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_PRIMARY_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.8-flash
+      - key: SEARCH_BACKEND
+        value: serper
+      - key: SERPER_API_KEY
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false

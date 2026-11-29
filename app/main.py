@@ -89,6 +89,17 @@ def create_app(
             content=payload.model_dump(),
         )
 
+    @application.get("/", tags=["Health"])
+    async def root() -> dict[str, str]:
+        """Return API overview and documentation links for the live demo root URL."""
+        return {
+            "service": "AI-Powered Multi-Platform Prospect Discovery API",
+            "status": "ok",
+            "docs": "/docs",
+            "health": "/health",
+            "endpoint": "POST /prospect-discovery",
+        }
+
     @application.get("/health", tags=["Health"])
     async def health_check(request: Request) -> dict[str, object]:
         """Return service health and active configuration status."""
