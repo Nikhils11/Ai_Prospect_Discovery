@@ -57,8 +57,8 @@ def _test_settings(**overrides: object) -> Settings:
     defaults: dict[str, object] = {
         "llm_provider": "gemini",
         "gemini_api_key": "test-gemini-key",
-        "gemini_primary_model": "gemini-2.5-flash-lite",
-        "gemini_fallback_model": "gemini-2.5-flash",
+        "gemini_primary_model": "gemini-3.5-flash-lite",
+        "gemini_fallback_model": "gemini-3.8-flash",
         "openai_api_key": "test-openai-key",
         "openai_primary_model": "gpt-5-nano",
         "openai_fallback_model": "gpt-5-mini",
@@ -140,7 +140,7 @@ async def test_llm_service_fallback_from_primary_to_fallback() -> None:
     async def fake_generate_content(**kwargs: object) -> SimpleNamespace:
         model = str(kwargs["model"])
         call_models.append(model)
-        if model == "gemini-2.5-flash-lite":
+        if model == "gemini-3.5-flash-lite":
             raise RuntimeError("Primary model returned invalid state")
         return SimpleNamespace(
             parsed=expected,
@@ -163,7 +163,7 @@ async def test_llm_service_fallback_from_primary_to_fallback() -> None:
     )
 
     assert result.interest == "Football"
-    assert call_models == ["gemini-2.5-flash-lite", "gemini-2.5-flash"]
+    assert call_models == ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
     assert stats.primary_model_calls == 1
     assert stats.fallback_model_calls == 1
     assert stats.input_tokens == 120
@@ -627,8 +627,8 @@ def test_fastapi_endpoint_success_and_error_handling() -> None:
         health = client.get("/health")
         assert health.status_code == 200
         assert health.json()["llm_provider"] == "gemini"
-        assert health.json()["primary_model"] == "gemini-2.5-flash-lite"
-        assert health.json()["fallback_model"] == "gemini-2.5-flash"
+        assert health.json()["primary_model"] == "gemini-3.5-flash-lite"
+        assert health.json()["fallback_model"] == "gemini-3.8-flash"
 
         resp = client.post(
             "/prospect-discovery",

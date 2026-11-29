@@ -20,8 +20,8 @@ class Settings(BaseSettings):
 
     # Google Gemini
     gemini_api_key: str = Field(default="", description="Google Gemini API key")
-    gemini_primary_model: str = Field(default="gemini-2.5-flash-lite")
-    gemini_fallback_model: str = Field(default="gemini-2.5-flash")
+    gemini_primary_model: str = Field(default="gemini-3.5-flash-lite")
+    gemini_fallback_model: str = Field(default="gemini-3.8-flash")
 
     # OpenAI (optional alternative)
     openai_api_key: str = Field(default="", description="OpenAI API key")

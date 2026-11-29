@@ -1,6 +1,6 @@
 # AI-Powered Multi-Platform Prospect Discovery API
 
-A FastAPI service that interprets natural-language prospect discovery queries, discovers public profiles across multiple online platforms using authorized search and platform APIs, extracts publicly listed contact details (`Email`, `WhatsApp`, `Phone`), consolidates duplicate profiles belonging to the same individual or business, and evaluates relevance using **Google Gemini `gemini-2.5-flash-lite`** (with automatic fallback to **`gemini-2.5-flash`**, plus optional OpenAI support).
+A FastAPI service that interprets natural-language prospect discovery queries, discovers public profiles across multiple online platforms using authorized search and platform APIs, extracts publicly listed contact details (`Email`, `WhatsApp`, `Phone`), consolidates duplicate profiles belonging to the same individual or business, and evaluates relevance using **Google Gemini `gemini-3.5-flash-lite`** (with automatic fallback to **`gemini-3.8-flash`**, plus optional OpenAI support).
 
 ---
 
@@ -24,7 +24,7 @@ User Query (POST /prospect-discovery)
 [1] Input Validation & TTL Response Cache
     │
     ▼
-[2] Query Understanding (Gemini gemini-2.5-flash-lite -> fallback gemini-2.5-flash)
+[2] Query Understanding (Gemini gemini-3.5-flash-lite -> fallback gemini-3.8-flash)
     │  Extracts: interest, audience, city/state/country, target_type, keywords
     ▼
 [3] Deterministic Platform Query Generation + Concurrent Fan-Out
@@ -74,7 +74,7 @@ Structured JSON Response (Pydantic validated)
 
 ### 1. Prerequisites
 - Python 3.11+ (tested on Python 3.13)
-- A **Google Gemini API Key** (`gemini-2.5-flash-lite` / `gemini-2.5-flash` access; or set `LLM_PROVIDER=openai` with an OpenAI API key)
+- A **Google Gemini API Key** (`gemini-3.5-flash-lite` / `gemini-3.8-flash` access; or set `LLM_PROVIDER=openai` with an OpenAI API key)
 - A **Google Custom Search JSON API Key** and **Programmable Search Engine ID (`CX`)** (or `SERPER_API_KEY` / `TAVILY_API_KEY`)
 - *(Optional)* A **YouTube Data API v3 Key** for direct channel metadata lookup
 
@@ -104,8 +104,8 @@ Edit `.env` with your credentials:
 ```env
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=AIza...
-GEMINI_PRIMARY_MODEL=gemini-2.5-flash-lite
-GEMINI_FALLBACK_MODEL=gemini-2.5-flash
+GEMINI_PRIMARY_MODEL=gemini-3.5-flash-lite
+GEMINI_FALLBACK_MODEL=gemini-3.8-flash
 
 SEARCH_BACKEND=google_cse
 GOOGLE_CSE_API_KEY=AIza...
@@ -364,7 +364,7 @@ All token prices below reflect published provider API pricing (USD per 1M tokens
 
 ### C. Final LLM Recommendation
 
-- **Default Runtime Provider (Free-Tier Friendly):** **Google Gemini** (`gemini-2.5-flash-lite` primary → `gemini-2.5-flash` fallback, or `gemini-3.5-flash-lite` via `GEMINI_PRIMARY_MODEL`) using native `google-genai` structured JSON schema outputs.
+- **Default Runtime Provider (Free-Tier Friendly):** **Google Gemini** (`gemini-3.5-flash-lite` primary → `gemini-3.8-flash` fallback) using native `google-genai` structured JSON schema outputs.
 - **Recommended Paid Production Option:** **OpenAI `gpt-5-nano`** primary → **`gpt-5-mini`** fallback (enable by setting `LLM_PROVIDER=openai` and `OPENAI_API_KEY`).
 - **Estimated Token Usage per Uncached Request:**
   - Query Understanding: ~400 input / ~200 output tokens
