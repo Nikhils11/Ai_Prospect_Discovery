@@ -1,0 +1,1 @@
+"""Modular platform discovery adapters."""
